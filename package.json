@@ -1,0 +1,21 @@
+{
+  "name": "straight-face",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A webcam party game: don't blink, don't laugh, stay cool. Built with the Presage SmartSpectra SDK.",
+  "type": "module",
+  "main": "main.cjs",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "latest"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "^0.25.0"
+  }
+}

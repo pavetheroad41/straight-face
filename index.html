@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob: mediastream:"
+    />
+    <title>Straight Face</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section id="intro" class="screen">
+        <h1>Straight Face</h1>
+        <p class="tagline">Don't blink. Don't laugh. Stay cool.</p>
+
+        <div class="card">
+          <h2>Before we turn on your camera</h2>
+          <ul>
+            <li>The game reads your pulse, blinks and facial expressions from your webcam using the Presage SmartSpectra SDK.</li>
+            <li>Video is processed on this computer. Nothing is recorded or saved, and scores are not stored.</li>
+            <li>The camera turns on when you press Play and off when the game ends or you quit.</li>
+            <li>This is a game, not a health tool. Readings are not medical measurements.</li>
+          </ul>
+          <label class="check">
+            <input type="checkbox" id="telemetry" />
+            Share anonymous SDK diagnostics with Presage (no video or vitals are sent)
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="play-camera" class="primary">I agree, play with camera</button>
+          <button id="play-keyboard">Practice with keyboard</button>
+        </div>
+        <p id="intro-note" class="note"></p>
+      </section>
+
+      <section id="play" class="screen hidden">
+        <div class="stage">
+          <video id="video" autoplay muted playsinline></video>
+          <div id="prompt" class="prompt hidden">
+            <span id="prompt-emoji"></span>
+            <p id="prompt-text"></p>
+          </div>
+          <div id="flash" class="flash"></div>
+        </div>
+        <aside class="hud">
+          <h2 id="phase-title"></h2>
+          <p id="phase-help"></p>
+          <div class="timer"><div id="timer-bar"></div></div>
+          <dl>
+            <dt>Pulse</dt>
+            <dd id="pulse">–</dd>
+            <dt>Resting</dt>
+            <dd id="baseline">–</dd>
+            <dt>Laughs</dt>
+            <dd id="strikes">0 / 3</dd>
+          </dl>
+          <p id="hint" class="hint"></p>
+          <p id="keys" class="note hidden">Keys: B blink · hold H laugh · ↑/↓ pulse</p>
+          <button id="quit">Quit</button>
+        </aside>
+      </section>
+
+      <section id="results" class="screen hidden">
+        <h2>Your verdict</h2>
+        <p id="rank" class="rank"></p>
+        <table>
+          <tr><th>Staring contest</th><td id="r-stare"></td><td id="r-stare-pts"></td></tr>
+          <tr><th>Straight face</th><td id="r-straight"></td><td id="r-straight-pts"></td></tr>
+          <tr><th>Stay cool</th><td id="r-cool"></td><td id="r-cool-pts"></td></tr>
+          <tr class="total"><th>Total</th><td></td><td id="r-total"></td></tr>
+        </table>
+        <button id="again" class="primary">Play again</button>
+      </section>
+    </main>
+    <script src="dist/renderer.bundle.js"></script>
+  </body>
+</html>
